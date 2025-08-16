@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title><%= title || 'Linktree Pro' %></title>
+  <link rel="stylesheet" href="/public/styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="/" class="brand">Linktree Pro</a>
+      <nav>
+        <% if (user) { %>
+          <form method="post" action="/logout"><button class="btn danger">Çıkış</button></form>
+        <% } else { %>
+          <a class="btn ghost" href="/login">Giriş</a>
+          <a class="btn" href="/register">Kayıt Ol</a>
+        <% } %>
+      </nav>
+    </header>
+    <main>
+      <%- body %>
+    </main>
+    <footer class="muted tiny">Demo amaçlıdır. Veriler tek sunucuda SQLite içinde tutulur.</footer>
+  </div>
+</body>
+</html>

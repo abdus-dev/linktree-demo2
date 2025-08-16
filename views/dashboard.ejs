@@ -1,0 +1,50 @@
+
+<% layout('partials/layout', { title: 'Kontrol Paneli', user: true }) %>
+<section class="grid split">
+  <div class="card">
+    <h3>Profil</h3>
+    <form method="post" action="/profile" class="grid">
+      <label>Görünen isim
+        <input name="display_name" value="<%= profile.display_name || profile.username %>"/>
+      </label>
+      <label>Biyografi
+        <textarea name="bio" rows="2"><%= profile.bio || '' %></textarea>
+      </label>
+      <label>Tema rengi
+        <input type="color" name="theme_color" value="<%= profile.theme_color || '#6d7cff' %>"/>
+      </label>
+      <label>Avatar URL
+        <input name="avatar_url" value="<%= profile.avatar_url || '' %>" placeholder="https://..."/>
+      </label>
+      <button class="btn ok">Kaydet</button>
+      <a class="btn ghost" target="_blank" href="/u/<%= profile.username %>">Genel sayfayı aç</a>
+    </form>
+  </div>
+  <div class="card">
+    <div class="between">
+      <h3>Bağlantılar</h3>
+      <form method="post" action="/links" class="row addlink">
+        <input name="title" placeholder="Başlık" required/>
+        <input name="url" placeholder="https://..." required/>
+        <button class="btn">Ekle</button>
+      </form>
+    </div>
+    <div class="hr"></div>
+    <div class="list">
+      <% links.forEach(l=>{ %>
+        <div class="linkitem">
+          <div>
+            <div class="strong"><%= l.title %></div>
+            <div class="muted tiny"><%= l.url %></div>
+            <div class="muted tiny">Tıklama: <%= l.clicks %></div>
+          </div>
+          <div class="row">
+            <form method="post" action="/links/<%= l.id %>/up"><button class="btn ghost">Yukarı</button></form>
+            <form method="post" action="/links/<%= l.id %>/down"><button class="btn ghost">Aşağı</button></form>
+            <form method="post" action="/links/<%= l.id %>/delete" onsubmit="return confirm('Silinsin mi?')"><button class="btn danger">Sil</button></form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

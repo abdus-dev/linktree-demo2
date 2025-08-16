@@ -1,0 +1,18 @@
+
+<% layout('partials/layout', { title: 'Kayıt Ol' }) %>
+<section class="card">
+  <h2>Kayıt Ol</h2>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" action="/register" class="grid">
+    <label>Kullanıcı adı
+      <input name="username" required placeholder="en az 3 karakter, a-z 0-9 . _ -"/>
+    </label>
+    <label>E-posta
+      <input type="email" name="email" required />
+    </label>
+    <label>Şifre
+      <input type="password" name="password" required />
+    </label>
+    <button class="btn">Kayıt Ol</button>
+  </form>
+</section>

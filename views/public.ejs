@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title><%= (profile.display_name||profile.username) %> | Bağlantılar</title>
+  <link rel="stylesheet" href="/public/styles.css"/>
+  <style>
+    :root { --theme: <%= profile.theme_color || '#6d7cff' %>; }
+  </style>
+</head>
+<body class="public">
+  <div class="card publiccard">
+    <div class="row">
+      <% if (profile.avatar_url) { %>
+        <img class="avatar" src="<%= profile.avatar_url %>" onerror="this.style.display='none'"/>
+      <% } %>
+      <div>
+        <h2><%= profile.display_name || profile.username %></h2>
+        <div class="muted tiny">@<%= profile.username %></div>
+      </div>
+    </div>
+    <p class="muted"><%= profile.bio || '' %></p>
+  </div>
+  <div class="links">
+    <% links.forEach(l=>{ %>
+      <a class="btn block" style="--theme:<%= profile.theme_color || '#6d7cff' %>" href="/r/<%= l.id %>"><%= l.title %></a>
+    <% }) %>
+  </div>
+</body>
+</html>

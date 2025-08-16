@@ -1,0 +1,15 @@
+
+<% layout('partials/layout', { title: 'Giriş' }) %>
+<section class="card">
+  <h2>Giriş Yap</h2>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" action="/login" class="grid">
+    <label>Kullanıcı adı
+      <input name="username" required />
+    </label>
+    <label>Şifre
+      <input type="password" name="password" required />
+    </label>
+    <button class="btn">Giriş</button>
+  </form>
+</section>
